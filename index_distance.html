@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./heart.ico" />
+
+    <title>One Last Thing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ink: #11100c;
+        --yellow: #ffd928;
+        --gold: #ffb923;
+        --cream: #fff3d5;
+        --orange: #ff8d36;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 50% 0%, #45300d 0%, transparent 48%),
+          radial-gradient(ellipse at 10% 80%, #33220c 0%, transparent 40%),
+          var(--ink);
+        color: var(--cream);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      /* BACKGROUND TEXTURE */
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.15;
+        background-image: radial-gradient(#ffd928 0.7px, transparent 0.7px);
+        background-size: 27px 27px;
+      }
+
+      /* MAIN SCREEN */
+
+      .ending-screen {
+        position: relative;
+        min-height: 100vh;
+        padding: 75px 20px 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        isolation: isolate;
+      }
+
+      /* PARTY HEADER */
+
+      .celebration {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        margin-bottom: 38px;
+        animation: entrance 0.9s ease both;
+      }
+
+      .celebration-icon {
+        font-size: clamp(48px, 8vw, 75px);
+        display: inline-block;
+        animation: partyBounce 2s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px #ffbb3280);
+      }
+
+      .celebration h1 {
+        font-family: "Paytone One", sans-serif;
+        color: var(--yellow);
+        font-size: clamp(32px, 6vw, 57px);
+        line-height: 1.15;
+        margin-top: 12px;
+        text-shadow: 0 0 30px #ffd92845;
+      }
+
+      .celebration p {
+        color: #e4cfa4;
+        font-size: 14px;
+        margin-top: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* LETTER CARD */
+
+      .letter-card {
+        width: min(100%, 740px);
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(145deg, #fff7e5, #f6e7c7);
+        color: #302517;
+        border-radius: 25px;
+        padding: clamp(25px, 6vw, 58px);
+        box-shadow:
+          0 25px 80px #00000065,
+          0 0 45px #ffd92812;
+        border: 1px solid #fff8df;
+        overflow: hidden;
+        animation: cardEntrance 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .letter-card::before {
+        content: "♥";
+        position: absolute;
+        top: 10px;
+        right: 24px;
+        font-size: 85px;
+        color: #f6d982;
+        opacity: 0.23;
+        transform: rotate(15deg);
+      }
+
+      .letter-card::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          var(--yellow),
+          var(--orange),
+          var(--gold)
+        );
+      }
+
+      .letter-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .letter-label {
+        font-family: "Baloo 2", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #a77a26;
+      }
+
+      .letter-heart {
+        font-size: 24px;
+        color: #eebd30;
+        animation: heartbeat 1.8s infinite;
+      }
+
+      /* MESSAGE */
+
+      .message {
+        position: relative;
+        z-index: 1;
+      }
+
+      .message p {
+        font-family: "Baloo 2", sans-serif;
+        font-size: clamp(16px, 2.2vw, 19px);
+        font-weight: 500;
+        line-height: 1.85;
+        margin-bottom: 23px;
+        color: #403326;
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .message p.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .message p.emphasis {
+        color: #a36e12;
+        font-weight: 800;
+      }
+
+      .message p:last-child {
+        margin-bottom: 0;
+      }
+
+      .letter-bottom {
+        position: relative;
+        z-index: 1;
+        margin-top: 35px;
+        padding-top: 22px;
+        border-top: 1px dashed #d5bd8d;
+        display: flex;
+        justify-content: flex-end;
+        font-family: "Baloo 2", sans-serif;
+        color: #bd8b2c;
+        font-size: 23px;
+      }
+
+      /* FINAL MESSAGE */
+
+      .final-note {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+        padding: 65px 15px 25px;
+        opacity: 0;
+        transform: translateY(25px);
+        transition: all 1s ease;
+      }
+
+      .final-note.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .final-note .big-heart {
+        font-size: 55px;
+        display: block;
+        margin-bottom: 18px;
+        animation: heartbeat 1.5s infinite;
+        filter: drop-shadow(0 0 20px #ffd92865);
+      }
+
+      .final-note h2 {
+        font-family: "Paytone One", sans-serif;
+        color: var(--yellow);
+        font-size: clamp(25px, 5vw, 39px);
+        line-height: 1.3;
+        margin-bottom: 15px;
+      }
+
+      .final-note p {
+        color: #e8d7ae;
+        font-family: "Baloo 2", sans-serif;
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      /* PARTY POPPERS */
+
+      .popper {
+        position: fixed;
+        top: 45%;
+        font-size: 65px;
+        z-index: 5;
+        pointer-events: none;
+        filter: drop-shadow(0 0 15px #ffb92355);
+      }
+
+      .popper.left {
+        left: 3%;
+        animation: popLeft 3s ease-in-out infinite;
+      }
+
+      .popper.right {
+        right: 3%;
+        transform: scaleX(-1);
+        animation: popRight 3s ease-in-out infinite;
+      }
+
+      /* FLOATING HEARTS */
+
+      .floating-layer {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: -60px;
+        color: var(--yellow);
+        opacity: 0;
+        animation: floatHeart linear infinite;
+        filter: drop-shadow(0 0 8px #ffd92845);
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(0.6);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.8;
+        }
+        85% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(35deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* CONFETTI */
+
+      .confetti-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .confetti {
+        position: absolute;
+        top: -20px;
+        width: 8px;
+        height: 13px;
+        border-radius: 2px;
+        animation: confettiFall linear infinite;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-20px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(850deg);
+          opacity: 0;
+        }
+      }
+
+      /* SPARKLES */
+
+      .sparkle {
+        position: fixed;
+        z-index: 1;
+        color: var(--yellow);
+        pointer-events: none;
+        animation: twinkle 2s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.15;
+          transform: scale(0.6) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.3) rotate(90deg);
+        }
+      }
+
+      /* ANIMATIONS */
+
+      @keyframes entrance {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes cardEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(45px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.17);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes partyBounce {
+        0%,
+        100% {
+          transform: rotate(-8deg) translateY(0);
+        }
+        50% {
+          transform: rotate(8deg) translateY(-12px);
+        }
+      }
+
+      @keyframes popLeft {
+        0%,
+        100% {
+          transform: rotate(-15deg) translateY(0);
+        }
+        50% {
+          transform: rotate(8deg) translateY(-15px);
+        }
+      }
+
+      @keyframes popRight {
+        0%,
+        100% {
+          transform: scaleX(-1) rotate(-15deg) translateY(0);
+        }
+        50% {
+          transform: scaleX(-1) rotate(8deg) translateY(-15px);
+        }
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 650px) {
+        .ending-screen {
+          padding: 55px 14px 65px;
+        }
+
+        .celebration {
+          margin-bottom: 28px;
+        }
+
+        .letter-card {
+          border-radius: 19px;
+          padding: 27px 23px;
+        }
+
+        .letter-top {
+          margin-bottom: 25px;
+        }
+
+        .message p {
+          line-height: 1.75;
+          margin-bottom: 20px;
+        }
+
+        .popper {
+          font-size: 35px;
+          top: 22%;
+        }
+
+        .popper.left {
+          left: 1%;
+        }
+
+        .popper.right {
+          right: 1%;
+        }
+
+        .final-note {
+          padding-top: 48px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="floating-layer" id="hearts"></div>
+    <div class="confetti-layer" id="confetti"></div>
+
+    <!-- PARTY POPPERS -->
+
+    <div class="popper left">🎉</div>
+    <div class="popper right">🎉</div>
+
+    <!-- SPARKLES -->
+
+    <span class="sparkle" style="top: 12%; left: 12%">✦</span>
+    <span class="sparkle" style="top: 25%; right: 14%; animation-delay: 0.5s"
+      >✧</span
+    >
+    <span class="sparkle" style="top: 60%; left: 8%; animation-delay: 1s"
+      >✦</span
+    >
+    <span class="sparkle" style="top: 75%; right: 10%; animation-delay: 0.7s"
+      >✧</span
+    >
+    <span class="sparkle" style="top: 43%; left: 90%; animation-delay: 1.2s"
+      >✦</span
+    >
+
+    <main class="ending-screen">
+      <!-- CELEBRATION HEADER -->
+
+      <header class="celebration">
+        <div class="celebration-icon">🥳</div>
+
+        <h1>One Last Thing!</h1>
+
+        <p>Made with a little extra love</p>
+      </header>
+
+      <!-- LETTER -->
+
+      <section class="letter-card">
+        <div class="letter-top">
+          <span class="letter-label">A little something from me</span>
+          <span class="letter-heart">♥</span>
+        </div>
+
+        <div class="message" id="message">
+          <p>
+            Sometimes I really wish the distance was just a little smaller.
+            Like, imagine being able to randomly show up, meet you, annoy you in
+            person and not have to say everything through a screen.
+          </p>
+
+          <p class="emphasis">I'm desperately waiting for that day.</p>
+
+          <p>I have quite a few plans, so you better be prepared.</p>
+
+          <p>
+            Cook for you. Paranthas, chicken, or literally whatever you want.
+            I'll make sure you don't stay hungry.
+          </p>
+
+          <p>
+            Actually stay with you, spend time together and finally have not to
+            say goodbye through a screen.
+          </p>
+
+          <p>
+            Cuddle you. Yes, this is an important part of the plan and I'm not
+            negotiating.
+          </p>
+
+          <p>
+            have you make your mirchi wale golgappe for me. I haven't forgotten
+            about those.
+          </p>
+
+          <p>
+            Go to the gym with you. But please don't be harsh. I'm a chhota
+            bacha, rone lag jaungi main. 😭
+          </p>
+
+          <p>
+            Try new food with you, discover new places and probably argue over
+            what to order.
+          </p>
+
+          <p>
+            Give you all the things I've planned for you instead of keeping
+            everything as a distant plan.
+          </p>
+
+          <p>
+            Take pictures, make memories and finally have actual photographs
+            together.
+          </p>
+
+          <p>
+            Sit together and talk about everything. Even the things we've
+            already discussed a hundred times.
+          </p>
+
+          <p>
+            Do all those little things we've talked about and probably come up
+            with a hundred new plans.
+          </p>
+
+          <p class="emphasis">Desperately waiting to meet you.</p>
+
+          <p>
+            I don't know when it'll happen or how long we'll have to wait. But I
+            really, really hope we get to meet someday.
+          </p>
+
+          <p>
+            Until then, you stay there, I'll stay here, and we'll keep adding
+            things to our ever-growing list of plans.
+          </p>
+
+          <p class="emphasis">
+            And when we finally meet, we're doing EVERYTHING. No excuses.
+          </p>
+        </div>
+
+        <div class="letter-bottom">♥</div>
+      </section>
+
+      <!-- FINAL NOTE -->
+
+      <section class="final-note" id="finalNote">
+        <span class="big-heart">💛</span>
+
+        <h2>It's the least I could do!</h2>
+
+        <p>Hope you liked it. Hope you have a great day!</p>
+        <p>and i love you bro!💗- Harnoor Kaur Dhiman</p>
+      </section>
+    </main>
+
+    <script>
+      /* FLOATING YELLOW HEARTS */
+
+      const hearts = document.getElementById("hearts");
+
+      function createHeart() {
+        const heart = document.createElement("span");
+
+        heart.className = "heart";
+
+        heart.innerHTML = Math.random() > 0.35 ? "♥" : "💛";
+
+        heart.style.left = Math.random() * 100 + "%";
+
+        heart.style.fontSize = 12 + Math.random() * 22 + "px";
+
+        heart.style.animationDuration = 7 + Math.random() * 8 + "s";
+
+        heart.style.animationDelay = Math.random() * 3 + "s";
+
+        hearts.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 16000);
+      }
+
+      for (let i = 0; i < 18; i++) {
+        createHeart();
+      }
+
+      setInterval(createHeart, 650);
+
+      /* CONFETTI GENERATOR */
+
+      const confettiLayer = document.getElementById("confetti");
+
+      const colors = [
+        "#ffd928",
+        "#ffb923",
+        "#ff8d36",
+        "#fff3d5",
+        "#ffdc67",
+        "#f6c344",
+      ];
+
+      function createConfetti() {
+        const piece = document.createElement("span");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "%";
+
+        piece.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration = 4 + Math.random() * 5 + "s";
+
+        piece.style.animationDelay = Math.random() * 3 + "s";
+
+        piece.style.width = 4 + Math.random() * 7 + "px";
+
+        piece.style.height = 7 + Math.random() * 10 + "px";
+
+        confettiLayer.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 10000);
+      }
+
+      for (let i = 0; i < 100; i++) {
+        createConfetti();
+      }
+
+      setInterval(createConfetti, 100);
+
+      /* SLOW PARAGRAPH REVEAL */
+
+      const paragraphs = document.querySelectorAll(".message p");
+
+      const finalNote = document.getElementById("finalNote");
+
+      let currentParagraph = 0;
+
+      function revealParagraph() {
+        if (currentParagraph < paragraphs.length) {
+          paragraphs[currentParagraph].classList.add("visible");
+
+          currentParagraph++;
+
+          setTimeout(revealParagraph, 1900);
+        } else {
+          setTimeout(() => {
+            finalNote.classList.add("visible");
+
+            celebrateFinal();
+          }, 1200);
+        }
+      }
+
+      /* FINAL CELEBRATION */
+
+      function celebrateFinal() {
+        // Extra confetti burst
+
+        for (let i = 0; i < 100; i++) {
+          setTimeout(createConfetti, i * 18);
+        }
+
+        // More hearts
+
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createHeart, i * 100);
+        }
+      }
+
+      /* START THE EXPERIENCE */
+
+      window.addEventListener("load", () => {
+        setTimeout(revealParagraph, 1000);
+      });
+    </script>
+  </body>
+</html>

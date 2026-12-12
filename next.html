@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17130f" />
+    <link rel="icon" type="image/png" href="./heart.ico" />
+
+    <title>Something I Want You to Read</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #17130f;
+        color: #e9ddca;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      #screen-10 {
+        min-height: 100vh;
+        min-height: 100svh;
+        width: 100%;
+        overflow-x: hidden;
+        background: radial-gradient(
+          ellipse at 50% 20%,
+          #30251b 0%,
+          #17130f 65%
+        );
+      }
+
+      .letter-background {
+        min-height: 100vh;
+        padding: 65px 20px 45px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .letter-wrapper {
+        width: 100%;
+        max-width: 780px;
+      }
+
+      .letter-topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #b99b75;
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+      }
+
+      .letter-topline span:last-child {
+        font-size: 20px;
+      }
+
+      .letter-heading {
+        font-size: clamp(36px, 6vw, 61px);
+        font-weight: normal;
+        line-height: 1.16;
+        color: #f1e4d0;
+        margin-bottom: 30px;
+      }
+
+      .letter-divider {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin: 30px 0 40px;
+        color: #bd9870;
+      }
+
+      .letter-divider span:not(:nth-child(2)) {
+        width: 65px;
+        height: 1px;
+        background: #826b50;
+      }
+
+      .letter-paper {
+        background: #eae0ce;
+        color: #493d32;
+        padding: clamp(25px, 6vw, 60px);
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        position: relative;
+      }
+
+      .letter-date {
+        color: #987a5b;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 11px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(120, 87, 49, 0.22);
+        margin-bottom: 30px;
+      }
+
+      .letter-content {
+        font-size: clamp(15px, 2vw, 18px);
+        line-height: 1.95;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+
+      .letter-cursor {
+        display: inline;
+        color: #a16e45;
+        font-weight: bold;
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .letter-signature {
+        opacity: 0;
+        transform: translateY(10px);
+        margin-top: 40px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(120, 87, 49, 0.22);
+        transition: 1.5s ease;
+      }
+
+      .letter-signature.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .letter-signature p {
+        font-style: italic;
+        color: #8d7053;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+
+      .letter-signature h2 {
+        font-size: clamp(22px, 4vw, 29px);
+        line-height: 1.5;
+        font-weight: normal;
+        color: #513d2d;
+      }
+
+      .letter-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-bottom: 20px;
+        color: #a58b6c;
+        font-size: 12px;
+        font-style: italic;
+      }
+
+      @media (max-width: 600px) {
+        .letter-background {
+          padding: 40px 14px 30px;
+        }
+
+        .letter-topline {
+          font-size: 9px;
+          letter-spacing: 2px;
+          margin-bottom: 25px;
+        }
+
+        .letter-heading {
+          font-size: 37px;
+        }
+
+        .letter-paper {
+          padding: 25px 20px;
+        }
+
+        .letter-content {
+          font-size: 15px;
+          line-height: 1.9;
+        }
+
+        .letter-footer {
+          font-size: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .letter-cursor {
+          animation: none;
+        }
+        .letter-signature {
+          transition: none;
+        }
+      }
+      .letter-next-wrapper {
+        text-align: center;
+        margin: 45px auto 30px;
+        padding: 0 15px;
+      }
+
+      .letter-next-btn {
+        padding: 14px 28px;
+        border: none;
+        border-radius: 50px;
+        background: #d96c85;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(217, 108, 133, 0.25);
+      }
+
+      .letter-next-btn:hover {
+        transform: translateY(-4px);
+        background: #c65370;
+        box-shadow: 0 8px 20px rgba(217, 108, 133, 0.35);
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="screen-10">
+      <div class="letter-background">
+        <div class="letter-wrapper">
+          <div class="letter-topline">
+            <span>A LITTLE SOMETHING FROM ME</span>
+            <span>♥</span>
+          </div>
+
+          <h1 class="letter-heading">
+            There's something I actually want you to read...
+          </h1>
+
+          <div class="letter-divider">
+            <span></span>
+            <span>✦</span>
+            <span></span>
+          </div>
+
+          <div class="letter-paper">
+            <div class="letter-date">A letter, just for you.</div>
+
+            <div id="letterTypedText" class="letter-content"></div>
+            <span id="letterCursor" class="letter-cursor">|</span>
+
+            <div id="letterSignature" class="letter-signature">
+              <p>With lots of love,</p>
+              <h2>Someone who's really glad she met you. ♡</h2>
+            </div>
+          </div>
+
+          <div class="letter-footer">
+            <span>Some things are easier to write.</span>
+            <span>♡</span>
+          </div>
+          <div class="letter-next-wrapper">
+            <button
+              class="letter-next-btn"
+              onclick="window.location.href = 'index_distance.html'"
+            >
+              AND ONE MORE THING... →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const letter = document.getElementById("letterTypedText");
+        const cursor = document.getElementById("letterCursor");
+        const signature = document.getElementById("letterSignature");
+
+        if (!letter || !cursor || !signature) return;
+
+        const paragraphs = [
+          `Hey you,
+
+First of all, happy birthday. ❤️
+
+Okay, so after all the nonsense you've had to go through on this website, I thought I'd finally give you something a little different.
+
+No embarrassing stories, no making fun of you, no unnecessary exposure, and no stealing your Instagram pictures for the hundredth time. Well, technically I've already done all of that, so I can't really promise anything.
+
+But seriously, I wanted to write you something.
+
+I've been sitting here thinking about what to write, and it's actually harder than I thought. Not because there's nothing to say, but because sometimes you have so many little things you want someone to know that putting them into words feels a little strange.
+
+Anyway, here goes.`,
+
+          `It's funny how unexpectedly you can meet someone and end up getting to know them.
+
+When we first met, I obviously had no idea we'd end up having all these conversations or that you'd become someone I'd actually look forward to talking to.
+
+It wasn't some big planned thing. We just happened to cross paths, started talking, and then kept talking.
+
+And somewhere between all the random conversations, stupid jokes, stories, and discussions about things that probably weren't even important, we became friends.
+
+I don't think either of us sat down and decided that this was going to happen. It just did.
+
+And I think that's what makes it nice.
+
+There was no expectation that we'd become friends or that we'd have all these memories to look back on. It just happened naturally.
+
+Sometimes I think about how many people we meet throughout our lives and how most of them remain just people we once knew.
+
+And then there are a few with whom things turn into something more familiar.
+
+I'm glad you're one of those people.`,
+
+          `I know we don't necessarily have the most serious conversations all the time. In fact, a lot of our conversations are probably the complete opposite.
+
+There are random updates, unnecessary discussions, jokes that probably aren't even funny to anyone else, and stories that somehow keep getting brought up again.
+
+And honestly, I wouldn't change that.
+
+I like that we can talk about random things without having to find a reason for it.
+
+I like that sometimes a conversation can start with absolutely nothing and somehow go on for ages.
+
+I like that there are things that happen during the day which immediately make me think, "I need to tell him this."
+
+And I like that we've collected so many little memories along the way.
+
+Even the embarrassing ones. Especially the embarrassing ones, actually.
+
+I hope we keep making more of those.
+
+I hope there are still plenty of random conversations, new stories, ridiculous jokes, and moments that we'll look back at and laugh about.
+
+Because those little things are honestly what make a friendship enjoyable.`,
+
+          `I don't know if I tell you this enough, but I genuinely appreciate having you around.
+
+And I don't mean that in some dramatic birthday-message way.
+
+I just mean that I'm happy we talk. I'm happy that I got to know you. I'm happy that we can share things with each other and that there's someone on the other side of the screen who has become familiar to me.
+
+You know how sometimes you have something to tell someone and you don't even think twice before messaging them?
+
+Or you see something funny and already know who you'd send it to?
+
+I think those are the little things that make having someone in your life nice.
+
+And I hope you know that I value that.
+
+I appreciate your time, your conversations, your stories, and even your completely unnecessary commentary.
+
+I appreciate getting to know the person behind all the jokes.
+
+And I hope you never feel like the little things you do go unnoticed.
+
+They don't.`,
+
+          `I also hope you're doing well, genuinely.
+
+Not just the usual "I'm fine" kind of well, but actually happy with where you are and where you're going.
+
+I hope things are working out for you, especially the things you've been quietly hoping for.
+
+I hope whatever you're working towards starts falling into place.
+
+I hope you get the opportunities you've been waiting for, and when they come, I hope you make the most of them.
+
+I hope you get to do all the things you've talked about doing.
+
+I hope you travel to all those places, try all that food, meet interesting people, and have experiences that you'll remember for years.
+
+I hope you make enough money to buy all the things you want without checking your bank balance five times afterwards.
+
+I hope you have a successful career, a peaceful life, good health, and people around you who genuinely care about you.
+
+And I hope you don't forget to enjoy life while you're busy figuring everything out.
+
+Because growing up is already confusing enough. We don't need to make it more complicated than it has to be.`,
+
+          `Also, please don't be too hard on yourself.
+
+I know life doesn't always go according to plan. Sometimes things work out, sometimes they don't, and sometimes you have absolutely no idea what you're doing.
+
+That's normal.
+
+You don't have to have everything figured out right now.
+
+There will be days when you feel like you're doing really well, and there will be days when you question every decision you've ever made.
+
+Just don't let the difficult days convince you that things won't get better.
+
+And don't compare your journey to someone else's.
+
+Everyone has their own pace, their own problems, and their own things going on.
+
+I hope you give yourself credit for the things you've managed to do, even the ones that might seem small to you.
+
+I hope you keep trying, keep learning, and keep doing things that make you happy.
+
+And whenever something good happens, I hope you actually take a moment to enjoy it instead of immediately worrying about what comes next.
+
+You deserve to enjoy your own achievements too.`,
+
+          `Now, coming to something I actually wish I could do.
+
+I really wish I could celebrate your birthday with you in person.
+
+It's a little sad that I can't just show up, wish you, and be there to celebrate.
+
+I wish I could see your reaction when you cut your cake, steal a piece, and probably hear you complain about something.
+
+I wish we could sit somewhere, eat something nice, talk for hours, and laugh about all the random things we've discussed.
+
+I wish I could hand you an actual birthday gift instead of making you sit through an entire website.
+
+But since that's not possible right now, I thought I'd do what I could.
+
+And yes, I know this isn't exactly a normal birthday gift.
+
+I could have simply sent a message, but that felt too ordinary.
+
+I wanted to make something that had our little memories in it. Something that would make you laugh, remind you of things, and hopefully make you feel a little special.
+
+I spent quite some time putting all of this together, so please appreciate the effort.
+
+I'm not saying you owe me anything.
+
+Just don't call it ugly after all this work. 😭
+
+But honestly, I hope it made you smile.
+
+That's all I really wanted.`,
+
+          `There's also something I've realised about friendships.
+
+You don't always have to be around someone physically to appreciate them.
+
+Sometimes people become part of your routine through conversations, messages, and little updates about their lives.
+
+You start knowing what's happening with them, what they're excited about, what they're worried about, and all the random details in between.
+
+And even though you might not always say it, you become invested in seeing them do well.
+
+That's how I feel.
+
+I want good things to happen for you.
+
+I want you to be happy with the decisions you make.
+
+I want you to have people who show up for you.
+
+I want you to experience things that make you excited about life.
+
+And I want you to be able to look back at this year and feel proud of yourself.
+
+I don't know what the coming years will look like or where life will take either of us.
+
+But I'm glad our paths crossed, and I'm glad we got to share the moments that we have.
+
+That's something I wouldn't want to take for granted.`,
+
+          `I hope this birthday is a good one.
+
+I hope you spend it with people you love, eat your favourite food, get nice surprises, receive lots of wishes, and have an unnecessarily good day.
+
+I hope you laugh a lot.
+
+I hope you take pictures that you'll actually like looking at later.
+
+I hope you get a break from all the usual responsibilities and just enjoy yourself.
+
+And I hope this next year gives you plenty of reasons to be happy.
+
+More good news.
+
+More exciting plans.
+
+More spontaneous trips.
+
+More achievements.
+
+More laughter.
+
+More memories.
+
+And maybe a little less bad decision-making. Although I know that's asking for too much.
+
+Whatever you have planned for yourself, I hope it works out.
+
+And if things don't go exactly as planned, I hope something even better finds its way to you.
+
+You never know.`,
+
+          `I think I've written enough to make you realise that I'm actually being serious for once.
+
+But before I end this, I just want to say thank you.
+
+Thank you for being someone I got to know.
+
+Thank you for all the conversations, the random updates, the jokes, the stories, and the memories.
+
+Thank you for making an unexpected friendship something I genuinely value.
+
+And thank you for giving me enough material to create an entire birthday website. Your contribution to this project has been questionable, but appreciated.
+
+I don't think I say all of this in everyday conversations, and maybe that's why I wanted to write it down today.
+
+Sometimes we get so used to talking, joking, and teasing each other that we forget to actually say the nice things.
+
+So here's me saying them.
+
+I'm genuinely happy that I met you.
+
+I'm genuinely glad that we became friends.
+
+And I genuinely hope life treats you well.
+
+Happy birthday once again.
+
+I hope you have the best year ahead.
+
+Take care of yourself, enjoy your day, and please don't change too much.
+
+I still need someone to make fun of.
+
+And one last thing...
+
+I'm really glad it was you I happened to meet.
+
+Happy birthday. ❤️`,
+        ];
+
+        const fullText = paragraphs.map((p) => p.trim()).join("\n\n");
+
+        let index = 0;
+        let started = false;
+        let timer = null;
+
+        function typeLetter() {
+          if (index >= fullText.length) {
+            cursor.style.display = "none";
+            signature.classList.add("show");
+            return;
+          }
+
+          const character = fullText[index];
+
+          letter.insertAdjacentText("beforeend", character);
+
+          index++;
+
+          let delay = 28;
+
+          if (character === ".") delay = 190;
+          if (character === ",") delay = 85;
+          if (character === "\n") delay = 250;
+          if (character === " ") delay = 12;
+
+          timer = setTimeout(typeLetter, delay);
+        }
+
+        function startLetter() {
+          if (started) return;
+
+          started = true;
+          typeLetter();
+        }
+
+        // Start when the letter section becomes visible.
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                startLetter();
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          },
+        );
+
+        observer.observe(document.getElementById("screen-10"));
+
+        // Also support opening this file directly.
+        if (document.visibilityState === "visible") {
+          startLetter();
+        }
+      })();
+    </script>
+  </body>
+</html>
